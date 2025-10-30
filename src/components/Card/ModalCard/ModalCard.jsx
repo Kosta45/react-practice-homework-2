@@ -31,7 +31,7 @@ function ModalCard(props) {
           firstClick={handleFirstClick}
           firstText="Yes, Add to basket."
           secondaryClick={handleSecondClick}
-          secondaryText="No, cancel"
+          secondaryText="No, cancel."
         ></ModalFooter>
       </Modal>
     </ModalWrapper>
