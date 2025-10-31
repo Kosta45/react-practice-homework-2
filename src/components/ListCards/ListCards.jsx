@@ -43,9 +43,8 @@ function ListCards() {
   }, []);
 
   function addInBasket(card) {
-    setAddedCards([...addedCards, card]);
+    setAddedCards((prev) => [...prev, card]);
     setIsModalOpen(false);
-    localStorage.setItem("basket", JSON.stringify(addedCards));
   }
 
   function addDesiredCard(card) {
@@ -60,7 +59,7 @@ function ListCards() {
     if (desiredCardExist) {
       setDesiredCards(desiredCards.filter((item) => item.id !== card.id));
     } else {
-      setDesiredCards([...desiredCards, card]);
+      setDesiredCards((prev) => [...prev, card]);
     }
   }
 
