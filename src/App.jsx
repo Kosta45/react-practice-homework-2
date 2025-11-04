@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { Routes, Route } from "react-router";
 
+// pages
 import Home from "./pages/Home/Home";
-import Header from "./layout/Header/Header";
 import Desired from "./pages/Desired/Desired";
 import Basket from "./pages/Basket/Basket";
-import ListCards from "./components/ListCards/ListCards";
+
+// layouts
+import Header from "./layout/Header/Header";
+
+//components
+import BasketCount from "./components/BasketCount/BasketCount";
+import DesiredCount from "./components/DesiredCount/DesiredCount";
 
 import "./App.css";
 
@@ -79,8 +85,8 @@ function App() {
   return (
     <div className="wrapper">
       <Header>
-        <Desired count={desiredCards.length} />
-        <Basket count={addedCards.length} />
+        <DesiredCount count={desiredCards.length} />
+        <BasketCount count={addedCards.length} />
       </Header>
       <Routes>
         <Route

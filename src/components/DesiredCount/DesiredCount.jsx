@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 
-function Desired({ count }) {
+function DesiredCount({ count }) {
   return (
     <button className="desired">
       <img
@@ -18,8 +18,8 @@ function Desired({ count }) {
   );
 }
 
-Desired.propTypes = {
+DesiredCount.propTypes = {
   count: PropTypes.number,
 };
 
-export default Desired;
+export default DesiredCount;

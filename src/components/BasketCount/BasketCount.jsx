@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 
-function Basket({ count }) {
+function BasketCount({ count }) {
   return (
     <button className="basket">
       <img
@@ -16,8 +16,8 @@ function Basket({ count }) {
   );
 }
 
-Basket.propTypes = {
+BasketCount.propTypes = {
   count: PropTypes.number,
 };
 
-export default Basket;
+export default BasketCount;
