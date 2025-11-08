@@ -38,6 +38,7 @@ function ListCards(props) {
         {isModalOpen && (
           <ModalCard
             productName={selectedCard.name}
+            productAction="add"
             onClose={onHandleModal}
             handleFirstClick={() => onAddBasket(selectedCard)}
             handleSecondClick={onCloseModal}
