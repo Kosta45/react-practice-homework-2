@@ -11,7 +11,13 @@ import ModalFooter from "../../Modal/ModalFooter/ModalFooter";
 import "./ModalCard.scss";
 
 function ModalCard(props) {
-  const { onClose, handleFirstClick, handleSecondClick, productName } = props;
+  const {
+    onClose,
+    handleFirstClick,
+    handleSecondClick,
+    productName,
+    productAction,
+  } = props;
 
   return (
     <ModalWrapper onClose={onClose}>
@@ -22,14 +28,14 @@ function ModalCard(props) {
 
         <ModalBody>
           <h2>
-            Do you want to add{" "}
+            Do you want to {productAction}{" "}
             <span className="product-name">{productName}</span> to basket?
           </h2>
         </ModalBody>
 
         <ModalFooter
           firstClick={handleFirstClick}
-          firstText="Yes, Add to basket."
+          firstText="Yes"
           secondaryClick={handleSecondClick}
           secondaryText="No, cancel."
         ></ModalFooter>
