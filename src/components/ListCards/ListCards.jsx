@@ -1,18 +1,38 @@
 import React from "react";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  selectorDataCards,
+  selectorIsModalOpen,
+  selectorSelectedCard,
+  selectorDesiredIds,
+} from "../../store/selectors";
 
 import Card from "../Card/Card";
 import ModalCard from "../Card/ModalCard/ModalCard";
 
-function ListCards(props) {
-  const {
-    dataCards,
-    onAddBasket,
-    onAddDesired,
-    onHandleModal,
-    onCloseModal,
-    isModalOpen,
-    selectedCard,
-  } = props;
+import {
+  toggleDesiredCards,
+  addToBasketCard,
+} from "../../store/slices/dataProducts.slice";
+
+import {
+  closeCardModal,
+  handleCardModal,
+} from "../../store/slices/uiSlice.slice";
+
+function ListCards() {
+  const dispatch = useDispatch();
+
+  const dataCards = useSelector(selectorDataCards);
+  const desiredCardsIds = useSelector(selectorDesiredIds);
+
+  const isModalOpen = useSelector(selectorIsModalOpen);
+  const selectedCard = useSelector(selectorSelectedCard);
+
+  function addToBasket(card) {
+    dispatch(addToBasketCard(card));
+    dispatch(closeCardModal());
+  }
 
   return (
     <>
@@ -21,9 +41,9 @@ function ListCards(props) {
           dataCards.map((product) => {
             return (
               <Card
-                isDesired={product.isDesired}
-                addDesiredCard={() => onAddDesired(product)}
-                handleModal={() => onHandleModal(product)}
+                isDesired={desiredCardsIds.includes(product.id)}
+                addDesiredCard={() => dispatch(toggleDesiredCards(product.id))}
+                handleModal={() => dispatch(handleCardModal(product))}
                 key={product.id}
                 id={product.id}
                 name={product.name}
@@ -39,9 +59,9 @@ function ListCards(props) {
           <ModalCard
             productName={selectedCard.name}
             productAction="add"
-            onClose={onHandleModal}
-            handleFirstClick={() => onAddBasket(selectedCard)}
-            handleSecondClick={onCloseModal}
+            onClose={() => dispatch(closeCardModal())}
+            handleFirstClick={() => addToBasket(selectedCard.id)}
+            handleSecondClick={() => dispatch(closeCardModal())}
           />
         )}
       </div>
