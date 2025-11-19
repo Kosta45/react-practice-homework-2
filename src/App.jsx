@@ -7,6 +7,7 @@ import {
   selectorDesiredIds,
   selectorBasketIds,
   selectorBasketCards,
+  selectorDesiredCards,
 } from "./store/selectors";
 
 // pages
@@ -32,11 +33,17 @@ function App() {
 
   const desiredCardsIds = useSelector(selectorDesiredIds);
   const basketCardsIds = useSelector(selectorBasketIds);
+  const basketCards = useSelector(selectorBasketCards);
+  const desiredCards = useSelector(selectorDesiredCards);
 
   useEffect(() => {
     dispatch(actionFetchDataCards());
-    localStorage.setItem("basketList", JSON.stringify(selectorBasketCards));
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem("basketList", JSON.stringify(basketCards));
+    localStorage.setItem("desiredList", JSON.stringify(desiredCards));
+  }, [basketCards, desiredCards]);
 
   // navigation -------
   function goBackNavigate() {
