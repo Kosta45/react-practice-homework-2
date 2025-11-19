@@ -1,5 +1,13 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { Routes, Route, Link, useNavigate } from "react-router";
+
+import { useDispatch, useSelector } from "react-redux";
+import { actionFetchDataCards } from "./store/slices/dataProducts.slice";
+import {
+  selectorDesiredIds,
+  selectorBasketIds,
+  selectorBasketCards,
+} from "./store/selectors";
 
 // pages
 import Home from "./pages/Home/Home";
@@ -17,111 +25,18 @@ import GoHomeNaviagte from "./components/GoHomeNavigate/GoHomeNavigate";
 
 //styles
 import "./App.css";
-import Button from "./components/Button/Button";
 
 function App() {
-  const [productsData, setProductsData] = useState([]);
-  const [desiredCards, setDesiredCards] = useState([]);
-  const [addedCards, setAddedCards] = useState([]);
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isModalBasketOpen, setIsModalBasketOpen] = useState(false);
-
-  const [selectedCard, setSelectedCard] = useState(null);
-  const [selectedBasketCard, setSelectedBasketCard] = useState(null);
-  const [selectedCardIndex, setSelectedCardIndex] = useState(null);
-
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  // Лог для понимания
-  useEffect(() => {
-    console.log("Basket", addedCards);
-    localStorage.setItem("basket", JSON.stringify(addedCards));
-  }, [addedCards]);
-
-  // Лог для понимания что я добавил в желаемое
-  useEffect(() => {
-    console.log("Desired", desiredCards);
-    localStorage.setItem("desiredList", JSON.stringify(desiredCards));
-  }, [desiredCards]);
+  const desiredCardsIds = useSelector(selectorDesiredIds);
+  const basketCardsIds = useSelector(selectorBasketIds);
 
   useEffect(() => {
-    fetch("/products/product.json")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to fetch data");
-        }
-
-        return response.json();
-      })
-      .then((data) => {
-        console.log(data);
-        setProductsData(data);
-      });
+    dispatch(actionFetchDataCards());
+    localStorage.setItem("basketList", JSON.stringify(selectorBasketCards));
   }, []);
-
-  // functions------------------------------------------------------------------------
-
-  function addInBasket(card) {
-    setAddedCards((prev) => [...prev, card]);
-    setIsModalOpen(false);
-  }
-
-  function addDesiredCard(card) {
-    const desiredCardExist = desiredCards.some((item) => card.id === item.id);
-
-    setProductsData(
-      productsData.map((item) =>
-        item.id === card.id ? { ...item, isDesired: !item.isDesired } : item
-      )
-    );
-
-    if (desiredCardExist) {
-      setDesiredCards(desiredCards.filter((item) => item.id !== card.id));
-    } else {
-      setDesiredCards((prev) => [...prev, card]);
-    }
-  }
-
-  function deleteDesiredCard(card) {
-    setDesiredCards(desiredCards.filter((item) => item.id !== card.id));
-
-    setProductsData(
-      productsData.map((item) =>
-        item.id === card.id ? { ...item, isDesired: false } : item
-      )
-    );
-  }
-
-  // function deleteBasketCard(card) {
-  //   setAddedCards(addedCards.filter((item) => item.id !== card.id));
-  //   setIsModalBasketOpen(false);
-  // }
-
-  function deleteBasketCard(indexCard) {
-    setAddedCards((prev) => prev.filter((_, index) => index !== indexCard));
-    setIsModalBasketOpen(false);
-  }
-
-  // Modal's functions ------------------------------------
-  function handleModal(item) {
-    setIsModalOpen(!isModalOpen);
-    setSelectedCard(item);
-  }
-
-  function handleBasketModal(product, index) {
-    setIsModalBasketOpen(!isModalBasketOpen);
-    setSelectedBasketCard(product);
-    setSelectedCardIndex(index);
-  }
-
-  function closeBasketModal() {
-    setIsModalBasketOpen(false);
-  }
-
-  function closeModal() {
-    setIsModalOpen(false);
-  }
 
   // navigation -------
   function goBackNavigate() {
@@ -141,52 +56,18 @@ function App() {
         </nav>
         <div className="header-added-cards">
           <Link to="desired">
-            <DesiredCount count={desiredCards.length} />
+            <DesiredCount count={desiredCardsIds.length} />
           </Link>
           <Link to="basket">
-            <BasketCount count={addedCards.length} />
+            <BasketCount count={basketCardsIds.length} />
           </Link>
         </div>
       </Header>
 
       <Routes>
-        <Route
-          index
-          element={
-            <Home
-              dataCards={productsData}
-              onAddBasket={addInBasket}
-              onAddDesired={addDesiredCard}
-              onHandleModal={handleModal}
-              onCloseModal={closeModal}
-              isModalOpen={isModalOpen}
-              selectedCard={selectedCard}
-            />
-          }
-        />
-        <Route
-          path="desired"
-          element={
-            <Desired
-              desiredCards={desiredCards}
-              onDeleteCard={deleteDesiredCard}
-            />
-          }
-        />
-        <Route
-          path="basket"
-          element={
-            <Basket
-              addedCards={addedCards}
-              onDeleteCard={deleteBasketCard}
-              selectedBasketCard={selectedBasketCard}
-              selectedCardIndex={selectedCardIndex}
-              isModalBasketOpen={isModalBasketOpen}
-              onCloseModal={closeBasketModal}
-              onHandleBasketModal={handleBasketModal}
-            />
-          }
-        />
+        <Route index element={<Home />} />
+        <Route path="desired" element={<Desired />} />
+        <Route path="basket" element={<Basket />} />
       </Routes>
     </div>
   );
