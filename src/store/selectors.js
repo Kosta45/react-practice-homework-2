@@ -8,6 +8,12 @@ export const selectorIsModalOpen = (store) => store.ui.isModalCardOpen;
 export const selectorIsModalBasketOpen = (store) => store.ui.isModalBasketOpen;
 export const selectorSelectedCard = (store) => store.ui.selectedBasketCard;
 
+export const selectorUser = (store) => store.userData;
+export const selectorIsUserComplete = (store) => {
+  const user = store.userData;
+  return Object.values(user).every((value) => value !== "");
+};
+
 export const selectorDesiredCards = createSelector(
   [selectorDataCards, selectorDesiredIds],
   (products, desiredIds) =>
