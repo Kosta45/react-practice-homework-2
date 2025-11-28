@@ -24,6 +24,22 @@
   margin: 30px;
 }
 
+.empty-basket-wrapper {
+  transition: 0.4s ease;
+}
+
+.empty-basket-warning {
+  color: rgb(235, 84, 84);
+  border: 2px solid rgb(235, 84, 84);
+  border-radius: 10px;
+  transform: scale(1.1);
+  transition: 0.4s ease;
+  -webkit-box-shadow: -10px 0px 13px -7px rgb(235, 84, 84),
+    10px 0px 13px -7px rgb(235, 84, 84), 5px 5px 15px 5px rgba(235, 84, 84, 0);
+  box-shadow: -10px 0px 13px -7px rgb(235, 84, 84),
+    10px 0px 13px -7px rgb(235, 84, 84), 5px 5px 15px 5px rgba(235, 84, 84, 0);
+}
+
 .aside-basket {
   display: flex;
   flex-direction: column;

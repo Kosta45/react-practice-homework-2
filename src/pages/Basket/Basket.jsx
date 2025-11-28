@@ -20,6 +20,7 @@ import {
 import UserCheckoutForm from "../../components/UserCheckoutForm/UserCheckoutForm";
 import Card from "../../components/Card/Card";
 import ModalCard from "../../components/Card/ModalCard/ModalCard";
+import ModalSuccessPurchase from "../../components/ModalSuccessPurchase/ModalSuccessPurchase";
 import Button from "../../components/Button/Button";
 
 import "./Basket.scss";
@@ -34,8 +35,11 @@ function Basket() {
   const user = useSelector(selectorUser);
 
   const [isBasketEmpty, setIsBasketEmpty] = useState(true);
+  const [isWarningBasketEmpty, setIsWarningBasketEmpty] = useState(false);
+  const [isPurchaseDone, setIsPurchaseDone] = useState(false);
 
   const buttonBuy = useRef(null);
+  const basketEmptyWarning = useRef(null);
 
   const totalSumBasket = basketCards.reduce((acc, card) => acc + card.price, 0);
 
@@ -45,10 +49,22 @@ function Basket() {
   }
 
   function handleBuyProducts() {
-    dispatch(cleanBasket());
-    localStorage.removeItem("basketList");
-    console.log("Basket cleared");
-    console.log("User info:", user);
+    if (totalSumBasket === 0) {
+      setIsWarningBasketEmpty(true);
+      setTimeout(() => {
+        setIsWarningBasketEmpty(false);
+      }, 400);
+    } else {
+      setIsPurchaseDone(true);
+      dispatch(cleanBasket());
+      localStorage.removeItem("basketList");
+      console.log("Basket cleared");
+      console.log("User info:", user);
+    }
+  }
+
+  function handleModalPurchase() {
+    setIsPurchaseDone(false);
   }
 
   function scrollToButton() {
@@ -86,7 +102,14 @@ function Basket() {
         </div>
 
         {isBasketEmpty && (
-          <div className="empty-basket-wrapper">
+          <div
+            className={
+              isWarningBasketEmpty
+                ? "empty-basket-warning empty-basket-wrapper"
+                : "empty-basket-wrapper"
+            }
+            ref={basketEmptyWarning}
+          >
             <h4 className="empty-basket-title">Basket is empty</h4>
             <img
               src="./icons/empty-basket.png"
@@ -105,6 +128,10 @@ function Basket() {
             handleFirstClick={() => handleDeletecCard(selectedBasketCard.id)}
             handleSecondClick={() => dispatch(closeBasketModal())}
           />
+        )}
+
+        {isPurchaseDone && (
+          <ModalSuccessPurchase onClose={handleModalPurchase} />
         )}
       </main>
 
