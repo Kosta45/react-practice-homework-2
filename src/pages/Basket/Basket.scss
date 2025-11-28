@@ -1,6 +1,8 @@
 .wrapper-basket {
-  display: grid;
-  grid-template-columns: 65% 35%;
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  width: 100%;
 }
 
 .main-basket {

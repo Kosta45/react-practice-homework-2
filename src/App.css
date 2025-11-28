@@ -5,12 +5,17 @@
   text-align: center;
 }
 
-.wrapper {
+.wrapper-container {
+  display: flex;
   max-width: 1280px;
+}
+.content-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 .wrapper-cards {
-  /* position: relative; */
   display: flex;
   justify-content: center;
   max-width: 1280px;

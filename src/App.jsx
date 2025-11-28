@@ -55,27 +55,29 @@ function App() {
   }
 
   return (
-    <div className="wrapper">
-      <Header>
-        <nav className="navigation">
-          <GoBackNaviagte onClick={goBackNavigate} />
-          <GoHomeNaviagte onClick={goHomeNavigate} />
-        </nav>
-        <div className="header-added-cards">
-          <Link to="desired">
-            <DesiredCount count={desiredCardsIds.length} />
-          </Link>
-          <Link to="basket">
-            <BasketCount count={basketCardsIds.length} />
-          </Link>
-        </div>
-      </Header>
+    <div className="wrapper-container">
+      <div className="content-container">
+        <Header>
+          <nav className="navigation">
+            <GoBackNaviagte onClick={goBackNavigate} />
+            <GoHomeNaviagte onClick={goHomeNavigate} />
+          </nav>
+          <div className="header-added-cards">
+            <Link to="desired">
+              <DesiredCount count={desiredCardsIds.length} />
+            </Link>
+            <Link to="basket">
+              <BasketCount count={basketCardsIds.length} />
+            </Link>
+          </div>
+        </Header>
 
-      <Routes>
-        <Route index element={<Home />} />
-        <Route path="desired" element={<Desired />} />
-        <Route path="basket" element={<Basket />} />
-      </Routes>
+        <Routes>
+          <Route index element={<Home />} />
+          <Route path="desired" element={<Desired />} />
+          <Route path="basket" element={<Basket />} />
+        </Routes>
+      </div>
     </div>
   );
 }
