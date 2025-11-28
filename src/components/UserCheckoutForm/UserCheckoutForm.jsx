@@ -128,7 +128,7 @@ function UserCheckoutForm(props) {
         </div>
 
         <Button type="submit" className="checkout-form-button">
-          Add info
+          Checkout
         </Button>
       </form>
     </div>
