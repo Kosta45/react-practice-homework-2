@@ -1,0 +1,24 @@
+.checkout-form-wrapper {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid rgba(181, 146, 255, 0.896);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.error-formik-message {
+  color: #e74c3c; /* ярко-красный */
+  font-size: 0.85rem;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.form-input-wrapper {
+  display: flex;
+  text-align: left;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkout-form-button {
+}
