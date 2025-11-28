@@ -1,0 +1,45 @@
+.wrapper-basket {
+  display: grid;
+  grid-template-columns: 65% 35%;
+}
+
+.main-basket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.wrapper-basket-cards {
+  display: flex;
+  justify-content: center;
+  max-width: 1080px;
+  flex-wrap: wrap;
+  gap: 26px;
+}
+
+.empty-basket-title {
+  font-size: 36px;
+  color: rgba(181, 146, 255, 0.896);
+  margin: 30px;
+}
+
+.aside-basket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+}
+
+.purchase-basket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid rgba(181, 146, 255, 0.896);
+  border-radius: 10px;
+  width: 60%;
+}
+
+.warning-basket {
+  color: rgb(235, 84, 84);
+}
