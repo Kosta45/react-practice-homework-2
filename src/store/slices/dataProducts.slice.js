@@ -4,6 +4,8 @@ const initialState = {
   dataCards: [],
   basketCardsIds: [],
   desiredCardsIds: [],
+  basketSumProducts: 0,
+  isButtonBuyActive: false,
 };
 
 export const actionFetchDataCards = createAsyncThunk(
@@ -25,7 +27,6 @@ const dataProductsSlice = createSlice({
   reducers: {
     addToBasketCard: (state, action) => {
       const id = action.payload;
-
       state.basketCardsIds.push(id);
     },
     removeFromBasketCards: (state, action) => {
@@ -45,6 +46,9 @@ const dataProductsSlice = createSlice({
         );
       }
     },
+    cleanBasket: (state) => {
+      state.basketCardsIds = [];
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(actionFetchDataCards.fulfilled, (state, { payload }) => {
@@ -53,7 +57,11 @@ const dataProductsSlice = createSlice({
   },
 });
 
-export const { addToBasketCard, removeFromBasketCards, toggleDesiredCards } =
-  dataProductsSlice.actions;
+export const {
+  addToBasketCard,
+  removeFromBasketCards,
+  toggleDesiredCards,
+  cleanBasket,
+} = dataProductsSlice.actions;
 
 export default dataProductsSlice.reducer;
