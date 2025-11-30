@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useContext } from "react";
+import { ViewContext } from "../../contexts/ViewContext";
+
 import { useSelector, useDispatch } from "react-redux";
 import {
   selectorDataCards,
@@ -29,6 +31,8 @@ function ListCards() {
   const isModalOpen = useSelector(selectorIsModalOpen);
   const selectedCard = useSelector(selectorSelectedCard);
 
+  const { viewType, toggleView } = useContext(ViewContext);
+
   function addToBasket(card) {
     dispatch(addToBasketCard(card));
     dispatch(closeCardModal());
@@ -36,26 +40,68 @@ function ListCards() {
 
   return (
     <>
-      <div className="wrapper-cards">
-        {dataCards &&
-          dataCards.map((product) => {
-            return (
-              <Card
-                isDesired={desiredCardsIds.includes(product.id)}
-                addDesiredCard={() => dispatch(toggleDesiredCards(product.id))}
-                handleModal={() => dispatch(handleCardModal(product))}
-                key={product.id}
-                id={product.id}
-                name={product.name}
-                price={product.price}
-                image={product.image}
-                article={product.article}
-                color={product.color}
-              />
-            );
-          })}
+      <button onClick={toggleView} style={{ marginBottom: "1rem" }}>
+        {viewType === "cards" ? "Show table" : "Show cards"}
+      </button>
 
-        {isModalOpen && (
+      <div className="wrapper-cards">
+        {viewType === "cards" ? (
+          dataCards.map((product) => (
+            <Card
+              isDesired={desiredCardsIds.includes(product.id)}
+              addDesiredCard={() => dispatch(toggleDesiredCards(product.id))}
+              handleModal={() => dispatch(handleCardModal(product))}
+              key={product.id}
+              id={product.id}
+              name={product.name}
+              price={product.price}
+              image={product.image}
+              article={product.article}
+              color={product.color}
+            />
+          ))
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Article</th>
+                <th>Color</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dataCards.map((product) => (
+                <tr key={product.id}>
+                  <td>
+                    <img src={product.image} alt={product.name} width={50} />
+                  </td>
+                  <td>{product.name}</td>
+                  <td>{product.price}</td>
+                  <td>{product.article}</td>
+                  <td>{product.color}</td>
+                  <td>
+                    <button
+                      onClick={() => dispatch(toggleDesiredCards(product.id))}
+                    >
+                      {desiredCardsIds.includes(product.id)
+                        ? "Delete from desired"
+                        : "Add to desired"}
+                    </button>
+                  </td>
+                  <td>
+                    <button onClick={() => dispatch(handleCardModal(product))}>
+                      Add to the basket
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {isModalOpen && selectedCard && (
           <ModalCard
             productName={selectedCard.name}
             productAction="add"
