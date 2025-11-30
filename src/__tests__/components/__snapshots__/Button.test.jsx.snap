@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Button component > renders correctly and matches snapshot 1`] = `
+<DocumentFragment>
+  <button
+    class="test-button"
+    type="button"
+  >
+    Click me
+  </button>
+</DocumentFragment>
+`;
