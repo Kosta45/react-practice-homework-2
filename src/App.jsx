@@ -10,6 +10,8 @@ import {
   selectorDesiredCards,
 } from "./store/selectors";
 
+import { ViewProvider } from "./contexts/ViewContext";
+
 // pages
 import Home from "./pages/Home/Home";
 import Desired from "./pages/Desired/Desired";
@@ -72,11 +74,13 @@ function App() {
           </div>
         </Header>
 
-        <Routes>
-          <Route index element={<Home />} />
-          <Route path="desired" element={<Desired />} />
-          <Route path="basket" element={<Basket />} />
-        </Routes>
+        <ViewProvider>
+          <Routes>
+            <Route index element={<Home />} />
+            <Route path="desired" element={<Desired />} />
+            <Route path="basket" element={<Basket />} />
+          </Routes>
+        </ViewProvider>
       </div>
     </div>
   );
