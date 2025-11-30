@@ -25,7 +25,6 @@ describe("dataProducts.slice reducer", () => {
     const next = reducer(prev, addToBasketCard(3));
     expect(next.basketCardsIds).toEqual([3]);
 
-    // можно добавлять дубликаты (поведение зависит от требований)
     const next2 = reducer(next, addToBasketCard(3));
     expect(next2.basketCardsIds).toEqual([3, 3]);
   });
@@ -38,10 +37,9 @@ describe("dataProducts.slice reducer", () => {
 
   test("removeFromBasketCards if existing id — shows current behavior (splice(-1,1))", () => {
     const prev = { ...initialState, basketCardsIds: [10, 20, 30] };
-    const next = reducer(prev, removeFromBasketCards(999)); // 999 нет в массиве
-    // В текущем коде это удалит последний элемент (неправильно).
-    // Тест показывает текущее поведение — при необходимости можно изменить реализацию.
-    expect(next.basketCardsIds).toEqual([10, 20]); // <- показывает баг
+    const next = reducer(prev, removeFromBasketCards(999));
+
+    expect(next.basketCardsIds).toEqual([10, 20]);
   });
 
   test("toggleDesiredCards add and delete id", () => {
@@ -64,7 +62,7 @@ describe("dataProducts.slice reducer", () => {
       { id: 1, title: "A" },
       { id: 2, title: "B" },
     ];
-    // симулируем action fulfilled
+
     const action = { type: actionFetchDataCards.fulfilled.type, payload };
     const next = reducer(initialState, action);
     expect(next.dataCards).toEqual(payload);
